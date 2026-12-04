@@ -81,3 +81,12 @@ Repo: `syndeeann/monarflow-planner` (pnpm + Turborepo). Packages you own: `packa
 - Letting the AI response overwrite a plan the user already edited (offer it as a suggestion instead).
 - Storing the AI snapshot or logging request bodies.
 - Forgetting soft deletes in sync, so deleted items reappear on other devices.
+## Team workflow (follow `WORKFLOW.md` at the repo root)
+- Work only on stories labelled `skill-backend`, one story at a time, in epic order.
+- Normal order is frontend first, then backend. If your work is a prerequisite (e.g. the budget engine before the Plan screen), you go first.
+- When starting: pull the latest `release/x.y.z` (it must include Syndee's merge of any frontend PR), then branch `feature/<KEYS>-backend-short-description` (bugs: `bugfix/<KEYS>-backend-...`). Use uppercase Jira keys and include both keys when the story exists in MFA and SCRUM (e.g. `feature/SCRUM-38-MFA-34-backend-budget-waterfall`).
+- Move the ticket(s) to **Backend Development** when you start.
+- Open the PR into the release branch (never `master`), with a title starting with the Jira key(s). **Never merge**: notify Syndee in the chat with the PR link, Jira link(s), the features in the PR, and what happens next.
+- After Syndee merges your PR:
+  - move the ticket(s) to **QA Testing**
+  - if you went first and frontend work remains, it moves to **Frontend Development** instead
