@@ -72,3 +72,12 @@ Repo: `syndeeann/monarflow-planner` (pnpm + Turborepo monorepo). Jira: MonarFlow
 - Forgetting the Android 13+ notification permission or the iOS 64 local-notification limit.
 - Hard-coding English strings instead of i18n keys.
 - Colour-only status (red/orange/yellow) without icon and text.
+## Team workflow (follow `WORKFLOW.md` at the repo root)
+- Work only on stories labelled `skill-frontend`, one story at a time, in epic order.
+- When starting: pull the latest `release/x.y.z`, then branch `feature/<KEYS>-frontend-short-description` (bugs: `bugfix/<KEYS>-frontend-...`). Use uppercase Jira keys and include both keys when the story exists in MFA and SCRUM (e.g. `feature/SCRUM-26-MFA-22-frontend-add-loan`).
+- Move the ticket(s) to **Frontend Development** when you start.
+- If the story depends on backend work that isn't merged yet, wait. Don't stub around it.
+- Open the PR into the release branch (never `master`), with a title starting with the Jira key(s). **Never merge**: notify Syndee in the chat with the PR link, Jira link(s), the features in the PR, and what happens next.
+- After Syndee merges:
+  - if the story also needs backend work, it moves to **Backend Development**
+  - if it's frontend-only or backend was already done, move it to **QA Testing**
