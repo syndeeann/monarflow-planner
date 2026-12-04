@@ -38,6 +38,36 @@ pnpm typecheck     # turbo run typecheck across all packages
 pnpm --filter mobile start   # starts Metro; press i for iOS, a for Android
 ```
 
+## Android development build
+
+The app runs as an Expo **development build** (`expo-dev-client`), not Expo Go.
+
+**One-time setup**
+
+1. Install **Android Studio** (latest stable). In *SDK Manager* install **Android 16 (API 36)** SDK Platform, *Android SDK Build-Tools 36*, *Platform-Tools* and *Command-line Tools*.
+2. Use **JDK 17** (Android Studio's bundled JBR 17 works). Check with `java -version`.
+3. Add to your shell profile:
+   ```bash
+   export ANDROID_HOME="$HOME/Library/Android/sdk"   # Windows: %LOCALAPPDATA%\Android\Sdk, Linux: $HOME/Android/Sdk
+   export PATH="$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator"
+   ```
+4. In *Device Manager* create a **Pixel** emulator with the **API 36 (Android 16)** system image.
+
+**Run on the emulator**
+
+```bash
+# start the API 36 emulator first, then:
+pnpm --filter mobile android
+```
+
+The first build takes several minutes. Edits to `App.tsx` then appear instantly (fast refresh); rebuild only after adding a native package or changing `app.json`.
+
+**Run on a phone**
+
+Enable *Developer options → USB debugging*, connect by USB, accept the prompt on the phone, check `adb devices` lists it, then run `pnpm --filter mobile android` again and pick the phone.
+
+**SDK levels** are set through `expo-build-properties` in `apps/mobile/app.json`: minSdk **26** (Android 8.0), compileSdk **36**, targetSdk **36**. The `android/` and `ios/` folders are generated (Continuous Native Generation) and git-ignored; to inspect them run `npx expo prebuild --platform android` in `apps/mobile` and look at `android/gradle.properties` (`android.minSdkVersion=26`, `android.targetSdkVersion=36`), which `android/app/build.gradle` reads.
+
 ## Useful scripts
 
 | Command | What it does |

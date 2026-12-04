@@ -3,11 +3,14 @@
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
+    "@monarflow/ui": "workspace:*",
     "expo": "~58.1.1",
+    "expo-build-properties": "~58.0.12",
+    "expo-dev-client": "~58.0.22",
     "expo-status-bar": "~58.0.5",
+    "expo-system-ui": "~58.0.7",
     "react": "19.3.0",
-    "react-native": "0.88.1",
-    "@monarflow/ui": "workspace:*"
+    "react-native": "0.88.1"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
