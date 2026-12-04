@@ -23,7 +23,7 @@ Money is always stored as whole **centavos** (₱1.00 = 100). Use `parsePesos` /
 | Tool | Version |
 | --- | --- |
 | Node.js | 22 LTS (see `.nvmrc`) |
-| pnpm | 10.28.0 (`corepack enable` picks it up from `package.json`) |
+| pnpm | 10.28.0 via Corepack: run `corepack pnpm ...`, or enable it into `~/.local/bin` ([how](docs/ios-setup.md#5-pnpm-through-corepack)) |
 | Expo Go or a dev build | For running on a phone |
 | Xcode 26+ (macOS only) | iOS Simulator builds |
 | Android Studio + SDK 36 | Android emulator builds |
@@ -32,7 +32,7 @@ Money is always stored as whole **centavos** (₱1.00 = 100). Use `parsePesos` /
 
 ```bash
 nvm use            # Node 22
-corepack enable    # pnpm 10.28.0
+corepack pnpm -v   # pnpm 10.28.0 via Corepack (no admin rights needed; see docs/ios-setup.md)
 pnpm install
 pnpm typecheck     # turbo run typecheck across all packages
 pnpm --filter mobile start   # starts Metro; press i for iOS, a for Android
@@ -69,6 +69,8 @@ Enable *Developer options → USB debugging*, connect by USB, accept the prompt 
 **SDK levels** are set through `expo-build-properties` in `apps/mobile/app.json`: minSdk **26** (Android 8.0), compileSdk **36**, targetSdk **36**. The `android/` and `ios/` folders are generated (Continuous Native Generation) and git-ignored; to inspect them run `npx expo prebuild --platform android` in `apps/mobile` and look at `android/gradle.properties` (`android.minSdkVersion=26`, `android.targetSdkVersion=36`), which `android/app/build.gradle` reads.
 
 ## iOS development build (macOS only)
+
+> Full guide with every tool, how to install it, and troubleshooting: **[docs/ios-setup.md](docs/ios-setup.md)**.
 
 **One-time setup**
 
