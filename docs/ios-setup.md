@@ -202,6 +202,7 @@ EAS creates and stores the signing certificates and provisioning profiles. On th
 | `Xcode must be fully installed before you can continue` (offers to open the App Store), or `xcode-select: error: tool 'xcodebuild' requires Xcode` | The Mac is using the standalone Command Line Tools instead of Xcode. Run `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer && sudo xcodebuild -license accept && xcodebuild -runFirstLaunch`. |
 | `CommandError: No iOS devices available in Simulator.app` | The iOS Simulator runtime isn't downloaded. Run `xcodebuild -downloadPlatform iOS` (about 8 GB). |
 | `WARN Unsupported engine: wanted: {"node":">=22.11 <23"}` | You're on a different Node version (e.g. v24). It's only a warning, but install Node 22 (step 4) to match the team. |
+| Build finishes, then fails with a stack trace through `osascriptSpawnAsync` / `isSimulatorAppRunningAsync` | Terminal isn't allowed to control *System Events*. Run `osascript -e 'tell application "System Events" to count processes'` and click **OK**, or turn it on in *System Settings → Privacy & Security → Automation → Terminal → System Events*. Then `open -a Simulator` and run the `ios` command again. |
 | `ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL ... expo run:ios ... Exit status 1` | This is only pnpm's summary line. Scroll up in Terminal: the real error is printed just above it. |
 | `No simulator runtime` / no iPhones listed | Xcode → Settings → Components → download the iOS Simulator. |
 | Pod install errors after pulling new code | Rebuild the native folder: `cd apps/mobile && npx expo prebuild -p ios --clean`, then run the `ios` command again. |
@@ -212,7 +213,7 @@ EAS creates and stores the signing certificates and provisioning profiles. On th
 
 ## Issues we hit on the first Mac setup
 
-These came up on the first run (4 Dec 2026, MacBook Air, Apple silicon, Xcode 26.6, Node 24.14) and are listed in the order they happened. The steps above already include the fixes, so a fresh setup shouldn't hit them.
+These came up on the first run (4 Dec 2026, MacBook Air, Apple silicon, Xcode 26.6, iOS 26.5 Simulator, Node 24.14) and are listed in the order they happened. The steps above already include the fixes, so a fresh setup shouldn't hit them.
 
 | # | What happened | Cause | Fix |
 | --- | --- | --- | --- |
@@ -221,4 +222,5 @@ These came up on the first run (4 Dec 2026, MacBook Air, Apple silicon, Xcode 26
 | 3 | `WARN Unsupported engine: wanted: {"node":">=22.11 <23"} (current: v24.14.0)` | The Mac had Node 24; the repo targets Node 22 LTS. | Warning only, so the build continued. Switch to Node 22 with `brew install node@22` or nvm (step 4). |
 | 4 | `Xcode must be fully installed before you can continue…`, then Expo offered to open the App Store | `xcode-select` pointed at the standalone Command Line Tools, not at Xcode, so Expo couldn't find Xcode even though it was installed. | `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`, `sudo xcodebuild -license accept`, `xcodebuild -runFirstLaunch`. Confirmed with `xcodebuild -version` → Xcode 26.6. |
 | 5 | `CommandError: No iOS devices available in Simulator.app` | Xcode was installed without the iOS Simulator runtime, so there were no simulated iPhones. | `xcodebuild -downloadPlatform iOS`, then checked `xcrun simctl list devices available`. |
+| 6 | The app compiled and was signed, then failed with a stack trace through `osascriptSpawnAsync` and `isSimulatorAppRunningAsync` | Expo checks whether the Simulator is running by asking *System Events* through AppleScript, and macOS hadn't allowed Terminal to do that. | Allowed Terminal to control System Events (Automation permission), opened the Simulator with `open -a Simulator`, and ran the `ios` command again. The second build took about a minute. |
 | — | Every failure ended with `ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL … Exit status 1` | pnpm's generic "a script failed" line. | Not an error by itself: the real cause is the line printed above it. |
