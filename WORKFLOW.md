@@ -20,6 +20,20 @@ The team is three Claude skills (in `.claude/skills/`):
 - Before any development on the epic, create the release branch from `master`:
   `release/1.0.0`
 
+### "Start the sprint"
+
+When Syndee says **"start the sprint"**, set up the next epic that isn't released yet on **both** boards (MonarFlow-Android board 2, MonarFlow-iOS board 1):
+
+1. Close the board's previous active sprint if there is one. Unfinished items carry over.
+2. Name the sprint `Sprint <n> – Epic <NN> (v<x.y.z>)`, e.g. `Sprint 1 – Epic 01 (v1.0.0)`, and set its goal to the epic's title. Reuse an empty future sprint if one exists.
+3. Add **all of the epic's stories** to the sprint, plus open bugs that belong to the epic.
+4. Start the sprint: 2 weeks from today unless Syndee gives other dates.
+5. Check that the stories appear on each board (sprint data shows every story key in the active sprint), then notify Syndee in the chat with:
+   - the sprint name, dates and goal
+   - links to both boards
+   - the story list with story points and total points
+6. Create the release branch `release/x.y.z` and label the stories `skill-frontend` / `skill-backend` / `skill-qa`, as described below.
+
 ## 2. Assign skills to every story
 
 Label each story in the epic with the skills it needs:
