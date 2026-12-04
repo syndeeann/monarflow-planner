@@ -68,6 +68,32 @@ Enable *Developer options → USB debugging*, connect by USB, accept the prompt 
 
 **SDK levels** are set through `expo-build-properties` in `apps/mobile/app.json`: minSdk **26** (Android 8.0), compileSdk **36**, targetSdk **36**. The `android/` and `ios/` folders are generated (Continuous Native Generation) and git-ignored; to inspect them run `npx expo prebuild --platform android` in `apps/mobile` and look at `android/gradle.properties` (`android.minSdkVersion=26`, `android.targetSdkVersion=36`), which `android/app/build.gradle` reads.
 
+## iOS development build (macOS only)
+
+**One-time setup**
+
+1. Install **Xcode 26.4 or newer** from the App Store, open it once and accept any extra components it offers (including the **iOS Simulator** runtime).
+2. Point the command-line tools at Xcode: `sudo xcode-select -s /Applications/Xcode.app`.
+3. Install **CocoaPods** and **Watchman**: `brew install cocoapods watchman`.
+
+**Run on the Simulator**
+
+```bash
+pnpm --filter mobile ios
+```
+
+The first build takes several minutes (it installs pods and compiles the native app). After that, edits to `App.tsx` appear instantly (fast refresh); rebuild only after adding a native package or changing `app.json`.
+
+**Run on an iPhone**
+
+1. Connect the iPhone by cable, tap *Trust This Computer*, and turn on *Settings → Privacy & Security → Developer Mode* (the phone restarts).
+2. Run `pnpm --filter mobile ios --device` and pick the phone.
+3. The first time, Xcode needs a signing team: open `apps/mobile/ios/MonarFlowPlanner.xcworkspace`, select the *MonarFlowPlanner* target → *Signing & Capabilities*, and choose your Apple team.
+
+**Signing for shared builds** (TestFlight-free installers for testers) is handled by **EAS**: `eas.json` has `development`, `development-simulator`, `preview` and `production` profiles, and `eas build` creates and stores the certificates and provisioning profiles. The bundle ID `com.monarflow.planner` must be registered in the Apple Developer account first (EAS can do this on the first `eas build -p ios`).
+
+**Deployment target** is **iOS 16.4**, set through `expo-build-properties` in `apps/mobile/app.json` (also the lowest version Expo SDK 58 and React Native 0.88 support). To check it: open the workspace in Xcode → *MonarFlowPlanner* target → *General* → *Minimum Deployments*.
+
 ## Useful scripts
 
 | Command | What it does |
