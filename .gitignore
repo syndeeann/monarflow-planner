@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.turbo/
+*.tsbuildinfo
+coverage/
+
+# env and secrets
+.env
+.env*.local
+*.pem
+*.p8
+*.p12
+*.jks
+*.key
+*.mobileprovision
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# logs
+npm-debug.*
+pnpm-debug.log*
