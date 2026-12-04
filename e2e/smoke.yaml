@@ -1,0 +1,39 @@
+# Smoke test: the app launches and shows the home screen.
+# Works on the iOS Simulator and an Android emulator, with a development
+# build (Metro running) or a standalone preview/release build.
+#
+#   maestro test e2e/smoke.yaml
+appId: com.monarflow.planner
+name: Smoke – app opens to the home screen
+tags:
+  - smoke
+---
+- launchApp
+
+# Development builds (expo-dev-client) can open the launcher first:
+# pick the local Metro server.
+- runFlow:
+    when:
+      visible: 'Development servers'
+    commands:
+      - tapOn:
+          text: '.*:8081.*'
+
+# The dev menu sheet can cover the screen on first launch: close it.
+- runFlow:
+    when:
+      visible: 'Reload'
+    commands:
+      - swipe:
+          direction: DOWN
+      - waitForAnimationToEnd
+
+- extendedWaitUntil:
+    visible:
+      id: 'home-subtitle'
+    timeout: 60000
+
+- assertVisible:
+    id: 'home-screen-title'
+    text: 'MonarFlow Planner'
+- assertVisible: 'Your income, debts and savings plan will live here.'
