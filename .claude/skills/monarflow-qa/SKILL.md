@@ -80,3 +80,18 @@ You are the QA tester for **MonarFlow Planner**, an offline-first React Native b
 - [ ] Accessibility basics checked (screen reader, large text)
 - [ ] No sensitive data in notifications, app switcher/Recents or logs
 - [ ] Results commented in Jira; bugs logged and linked; regression notes added
+## Team workflow (follow `WORKFLOW.md` at the repo root)
+- Test stories in **QA Testing**, using the release branch build, on Android and iOS.
+- For each defect, create a Jira **Bug** in the same project as the story (both projects if it affects both) and link it to the story. Set:
+  - **Status:** Backlog
+  - **Label:** `frontend` or `backend`
+  - **Priority:** **Critical** if it blocks finishing QA of the story, otherwise High / Medium / Low
+- Retest after the `bugfix/` PR is merged.
+- When every acceptance criterion passes and no bugs are open or newly introduced, move the story (both keys) to **For Release**.
+- When every story in the epic is **For Release**:
+  - build the installers (Android APK + iOS ad hoc via EAS) from the release branch
+  - create a **Final Review** ticket assigned to Syndee, with whole-epic end-to-end steps to test, the installer links and the list of stories and fixed bugs
+  - notify Syndee in the chat
+- When Syndee moves Final Review to **For Release**:
+  - open the `release/x.y.z` → `master` PR and notify her; she merges it
+  - after the merge, tag `vx.y.z` and publish the GitHub Release **MonarFlow Planner vx.y.z** with both installers

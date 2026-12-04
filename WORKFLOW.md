@@ -1,0 +1,145 @@
+# MonarFlow Planner — Development Workflow
+
+Approved by Syndee on 2026-12-04. This is how every epic, story and bug is delivered.
+The team is three Claude skills (in `.claude/skills/`):
+
+| Skill | Role |
+|---|---|
+| `monarflow-frontend-developer` | Mobile app (React Native / Expo) |
+| `monarflow-backend-developer` | Budget engine, API, AI advisor, sync, auth |
+| `monarflow-qa` | Testing, bug reports, release checks |
+
+**Syndee (owner) merges every pull request.** No skill merges its own work.
+
+---
+
+## 1. Release = Epic = Sprint
+
+- One epic = one sprint = one release.
+- Version per epic: Epic 01 = `1.0.0`, Epic 02 = `1.1.0`, … Epic 13 = `1.12.0`. A bug-fix-only release bumps the patch (`1.0.1`).
+- Before any development on the epic, create the release branch from `master`:
+  `release/1.0.0`
+
+## 2. Assign skills to every story
+
+Label each story in the epic with the skills it needs:
+
+- `skill-frontend`: needs frontend work
+- `skill-backend`: needs backend work
+- `skill-qa`: every story
+
+## 3. Jira projects (one codebase, two projects)
+
+- The app is one React Native codebase that builds both Android and iOS.
+- Most stories exist twice: **MFA** (MonarFlow-Android) and **SCRUM** (MonarFlow-iOS). The work is done once.
+- Put **both keys** in the branch name and PR title so both tickets show the work in their Development panel.
+- Move both tickets' statuses together.
+- Platform-only stories (e.g. Sign in with Apple, Play closed testing) use only their own key.
+
+## 4. Branch naming
+
+```
+feature/<KEY>[-<KEY>]-<frontend|backend>-short-description   ← stories
+bugfix/<KEY>[-<KEY>]-<frontend|backend>-short-description    ← bugs
+```
+
+Examples:
+
+```
+feature/SCRUM-26-MFA-22-frontend-add-loan
+feature/SCRUM-38-MFA-34-backend-budget-waterfall
+bugfix/MFA-80-backend-interest-rounding
+```
+
+Rules:
+
+- Jira keys must be **uppercase with a hyphen** (`SCRUM-26`, not `scrum26`). Otherwise Jira won't link the branch or PR.
+- The description is lowercase and hyphen-separated.
+- **Branch only when you are about to start coding**, from the **latest** release branch (`git pull` first). That way you have every change Syndee has merged.
+- PRs always target the release branch (e.g. `release/1.0.0`), never `master`.
+- PR title starts with the key(s): `SCRUM-26 MFA-22 Add, edit and delete a loan (frontend)`.
+
+## 5. Story flow
+
+```
+To Do
+  → Frontend Development   (frontend dev starts; branch created)
+      PR opened → Syndee notified → Syndee merges
+  → Backend Development    (backend dev branches from updated release branch)
+      PR opened → Syndee notified → Syndee merges
+  → QA Testing             (backend dev moves it after the merge)
+      bugs? → bug flow (section 6) → retest
+  → For Release            (QA moves it when all bugs are fixed and no new ones appear)
+```
+
+- **Prerequisites:** if one side depends on the other (e.g. backend budget engine before the frontend Plan screen), the prerequisite side goes first:
+  - it finishes, opens its PR and waits for Syndee's merge
+  - then the other side branches and starts
+  - the status follows whoever is working
+- **One-sided stories:** a story that needs only frontend or only backend skips the other development status. The last developer to have code merged moves it to QA Testing.
+- **Work order:** one story at a time, top to bottom in the epic, until the last story.
+
+## 6. Bugs (QA)
+
+When a test fails, QA creates a Jira **Bug** in the same project as the story, linked to the story, with:
+
+- **Status:** Backlog
+- **Label:** `frontend` or `backend` (whichever side has the defect)
+- **Priority:** Critical if the bug blocks QA from finishing the story; otherwise High, Medium or Low (see the QA skill)
+- **Description:** steps to reproduce, expected vs actual (with numbers), build, device/OS, evidence
+
+Bugs follow the same cycle as stories:
+
+1. A `bugfix/` branch from the latest release branch.
+2. Status Frontend or Backend Development.
+3. A PR to the release branch, Syndee notified, Syndee merges.
+4. QA Testing.
+5. For Release.
+
+When all of a story's bugs are fixed and no new bugs appear, QA moves the story to **For Release**.
+
+## 7. Notifications to Syndee (in the Claude chat)
+
+Every time something needs merging or review, post in the chat:
+
+```
+Ready to merge: <KEYS> – <story title> (<frontend|backend|bugfix>)
+- PR: <link>
+- Jira: <link per key>
+- Into: release/x.y.z
+- Features in this PR:
+  - <feature>
+  - <feature>
+- Next after merge: <what happens next>
+```
+
+## 8. End of epic: Final Review
+
+When every story in the epic is in **For Release**:
+
+1. Build the test app installers from the release branch (no TestFlight, no store):
+   - **Android:** APK (EAS `preview` profile).
+   - **iOS:** ad hoc build for Syndee's registered iPhone (EAS internal distribution).
+2. Create a **Final Review** ticket assigned to Syndee containing:
+   - links to both installers
+   - the epic's stories and resolved bugs
+   - end-to-end steps to test the whole epic
+3. Notify Syndee in the chat with the Final Review link, the installer links and the full feature list.
+
+## 9. Release
+
+When Syndee moves the Final Review ticket to **For Release** (approval of the whole release):
+
+1. Open a PR `release/x.y.z` → `master` and notify Syndee with the PR link, Jira link and features. **Syndee merges it.**
+2. After the merge, tag `vx.y.z` and publish a GitHub Release named **MonarFlow Planner vx.y.z** with both installers attached.
+3. Start the next epic with a new release branch.
+
+## 10. Jira statuses
+
+| Status | Who moves it there | When |
+|---|---|---|
+| Frontend Development | Frontend dev | Starting frontend work |
+| Backend Development | Backend dev | Starting backend work (after the frontend merge, unless backend goes first) |
+| QA Testing | Last developer | After their PR is merged |
+| For Release | QA | All acceptance criteria pass and no open bugs |
+| For Release (Final Review ticket) | Syndee | Release approved |
