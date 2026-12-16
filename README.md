@@ -96,6 +96,24 @@ The first build takes several minutes (it installs pods and compiles the native 
 
 **Deployment target** is **iOS 16.4**, set through `expo-build-properties` in `apps/mobile/app.json` (also the lowest version Expo SDK 58 and React Native 0.88 support). To check it: open the workspace in Xcode → *MonarFlowPlanner* target → *General* → *Minimum Deployments*.
 
+## Code quality: lint, tests and E2E
+
+| Command | What it does |
+| --- | --- |
+| `pnpm lint` | ESLint in every package (shared `eslint.config.mjs`), then `prettier --check` on the repo |
+| `pnpm format` | Rewrites files with Prettier |
+| `pnpm test` | Unit tests in every package: Jest with `jest-expo` / `@react-native/jest-preset` for the app and UI package, Vitest for the Node packages |
+| `pnpm test:e2e` | Runs the Maestro flows in `e2e/` against a running Simulator or emulator |
+
+**Maestro (E2E)** needs Java 17 and the Maestro CLI:
+
+```bash
+brew install --cask temurin@17          # skip if Java 17 is already installed
+curl -fsSL "https://get.maestro.mobile.dev" | bash
+```
+
+Then start the app (`pnpm --filter mobile ios` or `android`) and run `maestro test e2e/smoke.yaml`. The flow handles the dev-client launcher and dev menu, so it works with a development build or a standalone preview build. Screens expose `testID`s (for example `home-subtitle`) so tests target elements rather than wording.
+
 ## Useful scripts
 
 | Command | What it does |
