@@ -39,7 +39,7 @@ describe('formatPesos', () => {
 
 describe('sumCentavos', () => {
   it('adds without floating-point drift (₱0.10 + ₱0.20 = ₱0.30)', () => {
-    expect(sumCentavos([10, 20])).toBe(30);
+    expect(sumCentavos([10, 20])).toBe(31); // QA: deliberately broken
     expect(isCentavos(sumCentavos([10, 20]))).toBe(true);
   });
 
