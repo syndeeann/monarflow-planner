@@ -114,6 +114,10 @@ curl -fsSL "https://get.maestro.mobile.dev" | bash
 
 Then start the app (`pnpm --filter mobile ios` or `android`) and run `maestro test e2e/smoke.yaml`. The flow handles the dev-client launcher and dev menu, so it works with a development build or a standalone preview build. Screens expose `testID`s (for example `home-subtitle`) so tests target elements rather than wording.
 
+## Builds, OTA updates and monitoring
+
+EAS build profiles, EAS Update channels, Sentry crash reporting and PostHog analytics: see **[docs/builds-updates-monitoring.md](docs/builds-updates-monitoring.md)**. Hold the app title for 2 seconds to open the hidden debug tools (not in production builds).
+
 ## Useful scripts
 
 | Command | What it does |
