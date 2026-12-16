@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, Text, View, useColorScheme } from 'react-native';
+import { Pressable, StyleSheet, Text, View, useColorScheme } from 'react-native';
 
 import { colors, spacing } from './theme';
 
@@ -8,22 +8,31 @@ type ScreenProps = {
   children?: ReactNode;
   /** Test ID for the screen container; the title gets `${testID}-title`. */
   testID?: string;
+  /** Called after the title is held for 2 seconds (used for hidden tools). */
+  onTitleLongPress?: () => void;
 };
 
 /** Basic themed screen container with a title, following the system light/dark setting. */
-export function Screen({ title, children, testID }: ScreenProps) {
+export function Screen({ title, children, testID, onTitleLongPress }: ScreenProps) {
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   const theme = colors[scheme];
 
   return (
     <View testID={testID} style={[styles.container, { backgroundColor: theme.background }]}>
-      <Text
-        accessibilityRole="header"
-        testID={testID ? `${testID}-title` : undefined}
-        style={[styles.title, { color: theme.text }]}
+      <Pressable
+        disabled={!onTitleLongPress}
+        delayLongPress={2000}
+        onLongPress={onTitleLongPress}
+        accessible={false}
       >
-        {title}
-      </Text>
+        <Text
+          accessibilityRole="header"
+          testID={testID ? `${testID}-title` : undefined}
+          style={[styles.title, { color: theme.text }]}
+        >
+          {title}
+        </Text>
+      </Pressable>
       {children}
     </View>
   );
