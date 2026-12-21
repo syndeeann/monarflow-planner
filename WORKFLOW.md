@@ -131,21 +131,21 @@ Ready to merge: <KEYS> – <story title> (<frontend|backend|bugfix>)
 
 When every story in the epic is in **For Release**:
 
-1. Build the test app installers from the release branch (no TestFlight, no store):
-   - **Android:** APK (EAS `preview` profile).
-   - **iOS:** ad hoc build for Syndee's registered iPhone (EAS internal distribution).
+1. Build the test apps from the release branch (no public store release):
+   - **Android:** APK installer (EAS `preview` profile).
+   - **iOS:** TestFlight **internal testing** build (EAS `production` profile, then `eas submit -p ios`), installed on Syndee's iPhone from the TestFlight app. An ad hoc `preview` build for a registered iPhone is the fallback if TestFlight processing is delayed.
 2. Create a **Final Review** ticket assigned to Syndee containing:
-   - links to both installers
+   - the Android installer link and the TestFlight build number
    - the epic's stories and resolved bugs
    - end-to-end steps to test the whole epic
-3. Notify Syndee in the chat with the Final Review link, the installer links and the full feature list.
+3. Notify Syndee in the chat with the Final Review link, the APK link, the TestFlight build and the full feature list.
 
 ## 9. Release
 
 When Syndee moves the Final Review ticket to **For Release** (approval of the whole release):
 
 1. Open a PR `release/x.y.z` → `master` and notify Syndee with the PR link, Jira link and features. **Syndee merges it.**
-2. After the merge, tag `vx.y.z` and publish a GitHub Release named **MonarFlow Planner vx.y.z** with both installers attached.
+2. After the merge, tag `vx.y.z` and publish a GitHub Release named **MonarFlow Planner vx.y.z** with the Android APK attached and the iOS TestFlight build number in the notes.
 3. Start the next epic with a new release branch.
 
 ## 10. Jira statuses

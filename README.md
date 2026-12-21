@@ -92,7 +92,7 @@ The first build takes several minutes (it installs pods and compiles the native 
 2. Run `pnpm --filter mobile ios --device` and pick the phone.
 3. The first time, Xcode needs a signing team: open `apps/mobile/ios/MonarFlowPlanner.xcworkspace`, select the *MonarFlowPlanner* target → *Signing & Capabilities*, and choose your Apple team.
 
-**Signing for shared builds** (TestFlight-free installers for testers) is handled by **EAS**: `eas.json` has `development`, `development-simulator`, `preview` and `production` profiles, and `eas build` creates and stores the certificates and provisioning profiles. The bundle ID `com.monarflow.planner` must be registered in the Apple Developer account first (EAS can do this on the first `eas build -p ios`).
+**Signing for shared builds** (TestFlight internal testing and ad hoc installers) is handled by **EAS**: `eas.json` has `development`, `development-simulator`, `preview` and `production` profiles, and `eas build` creates and stores the certificates and provisioning profiles. The bundle ID `com.monarflow.planner` must be registered in the Apple Developer account first (EAS can do this on the first `eas build -p ios`).
 
 **Deployment target** is **iOS 16.4**, set through `expo-build-properties` in `apps/mobile/app.json` (also the lowest version Expo SDK 58 and React Native 0.88 support). To check it: open the workspace in Xcode → *MonarFlowPlanner* target → *General* → *Minimum Deployments*.
 
