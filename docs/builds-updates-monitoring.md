@@ -9,7 +9,7 @@ How MonarFlow Planner is built with **EAS**, updated over the air with **EAS Upd
 | Build profiles | `apps/mobile/eas.json` | `development` (dev client), `development-simulator`, `preview` (Android **APK**, iOS ad hoc), `production` (Android **AAB**, iOS App Store build) |
 | Update channels | `eas.json` → `channel` | Each profile's builds listen to their own channel: `development`, `preview`, `production` |
 | Update settings | `apps/mobile/app.json` | `runtimeVersion: { policy: "appVersion" }`, checks for updates on launch and applies them on the next launch |
-| Crash reporting | `src/monitoring/sentry.ts`, `metro.config.js`, Sentry plugin in `app.json` | Starts only when `EXPO_PUBLIC_SENTRY_DSN` is set; Metro adds Debug IDs and EAS builds upload source maps |
+| Crash reporting | `src/monitoring/sentry.ts`, `metro.config.js`, Sentry plugin in `app.json`, `app.config.js` | Starts only when `EXPO_PUBLIC_SENTRY_DSN` is set; Metro adds Debug IDs. EAS builds upload source maps **only when `SENTRY_AUTH_TOKEN` is set** (otherwise the upload is skipped so builds still succeed) |
 | Analytics | `src/monitoring/analytics.ts` | Starts only when `EXPO_PUBLIC_POSTHOG_KEY` is set; sends one **App opened** event per launch |
 | Hidden debug tools | `src/dev/DebugTools.tsx` | **Hold the "MonarFlow Planner" title for 2 seconds** to open; has **Test crash**. Not available in production builds |
 | Settings template | `apps/mobile/.env.example` | Every variable the app reads |
