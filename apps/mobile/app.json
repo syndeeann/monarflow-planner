@@ -52,7 +52,13 @@
     "updates": {
       "enabled": true,
       "checkAutomatically": "ON_LOAD",
-      "fallbackToCacheTimeout": 0
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/60e2db19-ae02-42e1-9c50-343d7b60ccaa"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "60e2db19-ae02-42e1-9c50-343d7b60ccaa"
+      }
     }
   }
 }
