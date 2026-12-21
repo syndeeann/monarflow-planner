@@ -66,7 +66,7 @@ The first build takes several minutes. Edits to `App.tsx` then appear instantly 
 
 Enable *Developer options → USB debugging*, connect by USB, accept the prompt on the phone, check `adb devices` lists it, then run `pnpm --filter mobile android` again and pick the phone.
 
-**SDK levels** are set through `expo-build-properties` in `apps/mobile/app.json`: minSdk **26** (Android 8.0), compileSdk **36**, targetSdk **36**. The `android/` and `ios/` folders are generated (Continuous Native Generation) and git-ignored; to inspect them run `npx expo prebuild --platform android` in `apps/mobile` and look at `android/gradle.properties` (`android.minSdkVersion=26`, `android.targetSdkVersion=36`), which `android/app/build.gradle` reads.
+**SDK levels** are set through `expo-build-properties` in `apps/mobile/app.json`: minSdk **26** (Android 8.0), compileSdk **37** (required by Expo SDK 58 / React Native 0.88), targetSdk **36**. The `android/` and `ios/` folders are generated (Continuous Native Generation) and git-ignored; to inspect them run `npx expo prebuild --platform android` in `apps/mobile` and look at `android/gradle.properties` (`android.minSdkVersion=26`, `android.targetSdkVersion=36`), which `android/app/build.gradle` reads.
 
 ## iOS development build (macOS only)
 
